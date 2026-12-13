@@ -86,7 +86,10 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     mått.w = w; mått.h = h;
     var mx = Math.max(34, w * 0.12), my = Math.max(30, h * 0.16);
-    mått.L = mx; mått.R = w - mx; mått.T = my; mått.B = h - my;
+    mått.L = mx; mått.R = w - mx; mått.T = my;
+    /* under amperemätaren står värdet och ordet "ström": lämna plats för dem (radien som i rita()) */
+    var raPlats = Math.max(16, Math.min(28, (mått.R - mått.L) * 0.06)) + 42;
+    mått.B = h - Math.max(my, raPlats);
     if (mått.B - mått.T < 70) { mått.T = h * 0.12; mått.B = h * 0.88; }
     mått.cx = (mått.L + mått.R) / 2;
     rita();
